@@ -5,7 +5,7 @@
 The official documents of the **Janzeer** blockchain, in English and Arabic: a stake-free, permissionless Layer-1 with
 15-second blocks and finality in one block, a fixed supply of 100,000,000 JNZ, and non-custodial wallets.
 
-This edition describes node **0.1.7**.
+This edition describes node **0.1.10**.
 
 <div dir="rtl">
 
@@ -18,6 +18,7 @@ This edition describes node **0.1.7**.
 | Document | English | العربية |
 |---|---|---|
 | **Janzeer REST API Reference**<br>مرجع الواجهة البرمجية REST لـ Janzeer | [read](en/api-reference.md) · [PDF](pdf/en/api-reference.pdf) | [اقرأ](ar/api-reference.md) · [PDF](pdf/ar/api-reference.pdf) |
+| **jz — Command-Line Client Guide**<br>jz — دليل عميل سطر الأوامر | [read](en/cli.md) · [PDF](pdf/en/cli.pdf) | [اقرأ](ar/cli.md) · [PDF](pdf/ar/cli.pdf) |
 | **Janzeer Developer Guide**<br>دليل مطوّري Janzeer | [read](en/developer-guide.md) · [PDF](pdf/en/developer-guide.pdf) | [اقرأ](ar/developer-guide.md) · [PDF](pdf/ar/developer-guide.pdf) |
 | **Janzeer Economics**<br>اقتصاد جنزير | [read](en/economics.md) · [PDF](pdf/en/economics.pdf) | [اقرأ](ar/economics.md) · [PDF](pdf/ar/economics.pdf) |
 | **Janzeer Glossary**<br>مسرد مصطلحات Janzeer | [read](en/glossary.md) · [PDF](pdf/en/glossary.pdf) | [اقرأ](ar/glossary.md) · [PDF](pdf/ar/glossary.pdf) |

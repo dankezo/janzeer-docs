@@ -55,7 +55,7 @@ The node creates `./data` (ledger + `data/config.json`, its identity), dials the
 
 ```bash
 curl -s http://localhost:7019/api/v1/info
-# … "networkId":"janzeer","genesisHash":"…","version":"0.1.7","syncStatus":"SYNCHRONIZED" …
+# … "networkId":"janzeer","genesisHash":"…","version":"0.1.10","syncStatus":"SYNCHRONIZED" …
 ```
 
 `syncStatus` becomes `SYNCHRONIZED` when the node has caught up. That is a complete **watch-only** node.
@@ -295,4 +295,4 @@ One bundle = one network: the network id and the genesis hash are pinned in the 
 
 ---
 
-**Document status** — version 1.2 (public node bundle, genesis.json; mainnet is the only public network, no public faucet); reflects node version 0.1.7 / wire protocol 3.4.0. Exact byte-level facts (crypto, transaction/block layouts, consensus math) live in the Yellow Paper.
+**Document status** — version 1.2 (public node bundle, genesis.json; mainnet is the only public network, no public faucet); reflects node version 0.1.10 / wire protocol 3.4.0. Exact byte-level facts (crypto, transaction/block layouts, consensus math) live in the Yellow Paper.
