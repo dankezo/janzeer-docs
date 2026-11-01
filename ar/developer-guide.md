@@ -212,7 +212,7 @@ curl http://localhost:7019/api/v1/explorer/info
 | الأسلوب | المسار | يُعيد |
 |---|---|---|
 | GET | `/info` | `{ nodeKey, host, port, networkId, genesisHash, chainSpecDigest, version, apiVersion, protocolVersion, syncStatus, faucet }` — اقرأ `networkId` ووقِّع كل معاملة به |
-| GET | `/info/version` | إصدار العقدة |
+| GET | `/info/version` | `{ version, apiVersion, protocolVersion }` (البناء، والواجهة البرمجية، وبروتوكول الشبكة — كما في `/info`) |
 | GET | `/info/update` | إصدار العقدة مقابل أحدث إصدار منشور (فحص يومي للبيان، إشعار فقط؛ العقدة 0.1.3) |
 | GET | `/info/sync` | تقدّم التزامن: `syncStatus` و`tipHeight` و`stagedBlocks` (كتل منزّلة ومتحقق منها لم تُثبَّت بعد) و`targetHeight` و`peers` — العقدة الجديدة تجهّز حقبة كاملة قبل أول تثبيت (العقدة 0.1.2) |
 | GET | `/info/uptime` | مدة تشغيل العقدة |

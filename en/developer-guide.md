@@ -212,7 +212,7 @@ Payload fields:
 | Method | Path | Returns |
 |---|---|---|
 | GET | `/info` | `{ nodeKey, host, port, networkId, genesisHash, chainSpecDigest, version, apiVersion, protocolVersion, syncStatus, faucet }` — read `networkId` and sign every transaction with it |
-| GET | `/info/version` | node version |
+| GET | `/info/version` | `{ version, apiVersion, protocolVersion }` (build, API, wire protocol — as in `/info`) |
 | GET | `/info/update` | the node's version against the latest published release (daily manifest check, notification only; node 0.1.3) |
 | GET | `/info/sync` | catch-up progress: `syncStatus`, `tipHeight`, `stagedBlocks` (downloaded and verified, not yet committed), `targetHeight`, `peers` — a fresh node stages a whole epoch before its first commit (node 0.1.2) |
 | GET | `/info/uptime` | node uptime |

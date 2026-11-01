@@ -427,7 +427,7 @@ curl http://localhost:7019/api/v1/explorer/info
 | المنهج | المسار | يُعيد |
 |---|---|---|
 | GET | `/api/v1/info` | `{ nodeKey, host, port, networkId, genesisHash, chainSpecDigest, version, apiVersion, protocolVersion, syncStatus, faucet }` |
-| GET | `/api/v1/info/version` | `{ version, protocolVersion }` (إصدار العقدة / الواجهة البرمجية) |
+| GET | `/api/v1/info/version` | `{ version, apiVersion, protocolVersion }` — بالمعاني نفسها في `/info`: إصدار البناء، وإصدار الواجهة البرمجية، وإصدار بروتوكول الشبكة (حتى العقدة 0.1.10 كان `protocolVersion` هنا يحمل إصدار الواجهة البرمجية، F-057) |
 | GET | `/api/v1/info/uptime` | مدة تشغيل العقدة (مللي ثانية) |
 | GET | `/api/v1/info/genesis` | ملف `genesis.json` العام للسلسلة — المراسي، وأرصدة الكتلة التكوينية النهائية، والمفتاح العام للمُوقِّع، وبصمات وتواقيع كتلتي الإقلاع المُثبَّتة؛ تُقلِع منه العقدة المُنزَّلة (`--janzeer.genesis.file`) |
 
@@ -588,7 +588,7 @@ curl -X POST http://localhost:7019/api/v1/transactions/transfers \
 | GET | `/api/v1/validators/view` | سجلات عرض المُصادِقين |
 | GET | `/api/v1/explorer/info` | ملخّص الشبكة |
 | GET | `/api/v1/info` | هوية العقدة |
-| GET | `/api/v1/info/version` | إصدار العقدة |
+| GET | `/api/v1/info/version` | إصدارات العقدة والواجهة البرمجية وبروتوكول الشبكة |
 | GET | `/api/v1/info/uptime` | مدة تشغيل العقدة |
 | GET | `/actuator/health` | الصحة (غير مُغلَّف) |
 | GET | `/actuator/info` | معلومات البناء (غير مُغلَّف) |

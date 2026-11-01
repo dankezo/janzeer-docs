@@ -55,7 +55,7 @@ The node creates `./data` (ledger + `data/config.json`, its identity), dials the
 
 ```bash
 curl -s http://localhost:7019/api/v1/info
-# … "networkId":"janzeer","genesisHash":"…","version":"0.1.10","syncStatus":"SYNCHRONIZED" …
+# … "networkId":"janzeer","genesisHash":"…","version":"0.1.11","syncStatus":"SYNCHRONIZED" …
 ```
 
 `syncStatus` becomes `SYNCHRONIZED` when the node has caught up. That is a complete **watch-only** node.
@@ -80,6 +80,8 @@ From here on, §4 applies: rewards go 100 % to the producing validator's wallet,
 **You are told, you decide.** The node checks once a day whether a newer release exists (`node.update.url`, the project's manifest at `downloads.janzeer.org/node/latest.json`; notification only, it never downloads or installs anything; `--node.update.enabled=false` opts out). A newer release appears as one warning line in the log, a notice at the top of the explorer and in `GET /api/v1/info/update`.
 
 Linux and macOS bundles ship `update.sh`: `./update.sh --check` reports, `./update.sh` downloads the new bundle, verifies the project's **minisign signature** on the release's `SHA256SUMS` and the archive's checksum against it, keeps `./data`, swaps the files, and restarts `janzeer-node.service` if that is how the node runs (`./update.sh --rollback` restores the previous version from `.previous/`). It needs `minisign` installed and refuses an unsigned or tampered release. The release public key (minisign, key id `9F798583B345AE01`) is `RWQBrkWzg4V5n5wUBa9GNPpa95Z7WFT2EY5QrabMv/DP+KG+gJsPIgdr`; it is printed in `update.sh`, in the bundle's `README.txt` and on <https://janzeer.org/validators> — compare them. To check a release by hand: `minisign -Vm SHA256SUMS -P RWQBrkWzg4V5n5wUBa9GNPpa95Z7WFT2EY5QrabMv/DP+KG+gJsPIgdr`. Windows: stop the node, unpack the new zip over the folder (keep `data\`), verify `SHA256SUMS`, start again. Arch Linux: `pacman -U` the new package.
+
+Since 0.1.11 every bundle also ships `jz`, the command-line client, next to the `janzeer` binary: `./jz node status` (version, sync, health, update availability), `./jz node update` (exit 10 = update available, `--run` installs), `./jz watch blocks`, `./jz info`; it needs no `--node-dir` when run from the bundle folder. The full guide is the Command-Line Client Guide (`cli.md`); `update.sh` keeps it up to date with the node.
 
 By hand on any platform: stop the node, unpack the new bundle over the folder (keep `./data`), verify `SHA256SUMS`, start again. `VERSION` lists the wire protocol version; peers on another protocol version disconnect you with `protocol version mismatch` in the log — that line means "upgrade". Validators upgrade one at a time so the network keeps its quorum, except when a release notes say all nodes restart together (a protocol bump).
 
@@ -295,4 +297,4 @@ One bundle = one network: the network id and the genesis hash are pinned in the 
 
 ---
 
-**Document status** — version 1.2 (public node bundle, genesis.json; mainnet is the only public network, no public faucet); reflects node version 0.1.10 / wire protocol 3.4.0. Exact byte-level facts (crypto, transaction/block layouts, consensus math) live in the Yellow Paper.
+**Document status** — version 1.2 (public node bundle, genesis.json; mainnet is the only public network, no public faucet); reflects node version 0.1.11 / wire protocol 3.4.0. Exact byte-level facts (crypto, transaction/block layouts, consensus math) live in the Yellow Paper.

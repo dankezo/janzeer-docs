@@ -426,7 +426,7 @@ curl http://localhost:7019/api/v1/explorer/info
 | Method | Path | Returns |
 |---|---|---|
 | GET | `/api/v1/info` | `{ nodeKey, host, port, networkId, genesisHash, chainSpecDigest, version, apiVersion, protocolVersion, syncStatus, faucet }` |
-| GET | `/api/v1/info/version` | `{ version, protocolVersion }` (node / API version) |
+| GET | `/api/v1/info/version` | `{ version, apiVersion, protocolVersion }` — same meanings as `/info`: build, REST/RPC API, wire protocol (until node 0.1.10 `protocolVersion` here carried the API version, F-057) |
 | GET | `/api/v1/info/uptime` | node uptime (ms) |
 | GET | `/api/v1/info/genesis` | the chain's public `genesis.json` — anchors, final genesis balances, signer public key, pinned bootstrap hashes + signatures; a downloaded node boots from it (`--janzeer.genesis.file`) |
 
@@ -587,7 +587,7 @@ A machine-readable **OpenAPI spec is served live at `/docs/api-docs`**. A static
 | GET | `/api/v1/validators/view` | validator view records |
 | GET | `/api/v1/explorer/info` | network summary |
 | GET | `/api/v1/info` | node identity |
-| GET | `/api/v1/info/version` | node version |
+| GET | `/api/v1/info/version` | node, API and wire-protocol versions |
 | GET | `/api/v1/info/uptime` | node uptime |
 | GET | `/actuator/health` | health (unwrapped) |
 | GET | `/actuator/info` | build info (unwrapped) |
