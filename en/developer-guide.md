@@ -483,7 +483,7 @@ You do not have to re-implement the crypto scheme of §3: five official SDKs do 
 
 | Language | Package | Install | Platforms |
 |---|---|---|---|
-| TypeScript / JavaScript | `@janzeer/sdk` | `npm install @janzeer/sdk` | Node 20+, browsers (pure JS, works on plain-http pages), Deno/Bun |
+| TypeScript / JavaScript | `janzeer-sdk` | `npm install janzeer-sdk` | Node 20+, browsers (pure JS, works on plain-http pages), Deno/Bun |
 | Dart / Flutter | `janzeer_sdk` | `dart pub add janzeer_sdk` | Dart VM, Flutter mobile/desktop/web |
 | Kotlin / JVM / Android | `org.janzeer:janzeer-sdk-client` (+ `janzeer-sdk-core`) | Gradle/Maven dependency | JVM 11+, Android API 26+, plain Java |
 | Python | `janzeer-sdk` (import `janzeer`) | `pip install "janzeer-sdk[ws]"` | Python 3.10–3.13 on Linux, macOS, Windows; blocking and `asyncio` clients |
@@ -552,7 +552,7 @@ Reproduce the vectors in this order, then run the SPEC flow:
 - [ ] Signature is RFC-6979, low-S, DER, Base64, over the raw 32-byte digest (`prehash: false`)
 - [ ] Errors: read `payload` when the body has one (the envelope wraps errors too), an array payload is a validation error, `type` names the rejection
 
-The SDK sources are the reference implementations (`@janzeer/sdk` `src/crypto`, `janzeer_sdk` `lib/src`, `janzeer-sdk-core`); the authoritative byte layouts are in the Yellow Paper.
+The SDK sources are the reference implementations (`janzeer-sdk` `src/crypto`, `janzeer_sdk` `lib/src`, `janzeer-sdk-core`); the authoritative byte layouts are in the Yellow Paper.
 
 ---
 

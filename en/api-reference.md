@@ -2,7 +2,7 @@
 
 This is the complete, lookup-oriented reference for the **Janzeer** node's HTTP API: every resource, method, path, parameter, request body, and returned payload. Janzeer is a fixed-supply, permissionless **stake-free** BFT Layer-1 with a non-custodial HD-wallet crypto scheme — the node verifies signatures and applies state transitions but **never holds keys**, so there are no key-generation, seed, or signing endpoints here. For a tutorial-style walkthrough (running a node, the client-side signing pipeline, parity vectors) see the Developer Guide; for exact byte layouts and constants see the Yellow Paper. This document is a reference, not a tutorial.
 
-> **Client SDKs.** Official typed clients exist for TypeScript (`@janzeer/sdk`), Dart (`janzeer_sdk`) and Kotlin/JVM/Android (`org.janzeer:janzeer-sdk-client`); they wrap every endpoint below plus JSON-RPC and the WebSocket feeds — see the Developer Guide §5. Hand-written clients should read §1.3 (errors are enveloped) carefully.
+> **Client SDKs.** Official typed clients exist for TypeScript (`janzeer-sdk`), Dart (`janzeer_sdk`) and Kotlin/JVM/Android (`org.janzeer:janzeer-sdk-client`); they wrap every endpoint below plus JSON-RPC and the WebSocket feeds — see the Developer Guide §5. Hand-written clients should read §1.3 (errors are enveloped) carefully.
 
 ---
 

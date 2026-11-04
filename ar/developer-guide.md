@@ -482,7 +482,7 @@ op(1) ‖ LP(tokenId) ‖ LP(symbol) ‖ LP(name) ‖ int32(decimals) ‖ LP(cap
 
 | اللغة | الحزمة | التثبيت | المنصّات |
 |---|---|---|---|
-| TypeScript / JavaScript | `@janzeer/sdk` | `npm install @janzeer/sdk` | Node 20+، المتصفّحات (JavaScript خالص، يعمل على صفحات http عادية)، Deno/Bun |
+| TypeScript / JavaScript | `janzeer-sdk` | `npm install janzeer-sdk` | Node 20+، المتصفّحات (JavaScript خالص، يعمل على صفحات http عادية)، Deno/Bun |
 | Dart / Flutter | `janzeer_sdk` | `dart pub add janzeer_sdk` | Dart VM، وFlutter للجوّال وسطح المكتب والويب |
 | Kotlin / JVM / Android | `org.janzeer:janzeer-sdk-client` (+ `janzeer-sdk-core`) | اعتمادية Gradle/Maven | JVM 11+، Android API 26+، وJava العادية |
 | Python | `janzeer-sdk` (الاستيراد: `janzeer`) | `pip install "janzeer-sdk[ws]"` | Python 3.10–3.13 على لينكس وماك وويندوز؛ عملاء متزامنون وعملاء `asyncio` |
@@ -551,7 +551,7 @@ final, err := rpc.WaitForFinality(ctx, r, tx.Hash)
 - [ ] التوقيع RFC-6979، وlow-S، وDER، وBase64، فوق الملخّص الخام بطول 32 بايت (`prehash: false`)
 - [ ] الأخطاء: اقرأ `payload` عندما يحويه الجسم (الغلاف يغلّف الأخطاء أيضًا)، والحمولة المصفوفة خطأ تحقّق، و`type` يسمّي سبب الرفض
 
-مصادر مجموعات الأدوات هي التطبيقات المرجعية (`src/crypto` في `@janzeer/sdk`، و`lib/src` في `janzeer_sdk`، و`janzeer-sdk-core`)؛ والتخطيطات البايتية المعتمَدة في الورقة الصفراء.
+مصادر مجموعات الأدوات هي التطبيقات المرجعية (`src/crypto` في `janzeer-sdk`، و`lib/src` في `janzeer_sdk`، و`janzeer-sdk-core`)؛ والتخطيطات البايتية المعتمَدة في الورقة الصفراء.
 
 ---
 

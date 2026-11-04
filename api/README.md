@@ -5,7 +5,7 @@ node's `GET /docs/api-docs`. Import it into Swagger UI, Postman, Insomnia, or an
 documented response schema is the node's envelope `RestResponse {timestamp, version, payload}` (the node wraps
 success AND error bodies; `payload` holds the documented type, or `{status, message, type?}` on errors). JSON-RPC
 (`POST /rpc`, `ws://…/rpc/ws`) is not part of this document — see the developer guide §2.14. The official SDKs
-(`@janzeer/sdk`, `janzeer_sdk`, `org.janzeer:janzeer-sdk`) are hand-written against this contract.
+(`janzeer-sdk`, `janzeer_sdk`, `org.janzeer:janzeer-sdk`) are hand-written against this contract.
 
 To re-export (from `backend_v03/`, JDK 17):
 
