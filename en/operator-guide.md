@@ -55,7 +55,7 @@ The node creates `./data` (ledger + `data/config.json`, its identity), dials the
 
 ```bash
 curl -s http://localhost:7019/api/v1/info
-# … "networkId":"janzeer","genesisHash":"…","version":"0.1.11","syncStatus":"SYNCHRONIZED" …
+# … "networkId":"janzeer","genesisHash":"…","version":"0.1.16","syncStatus":"SYNCHRONIZED" …
 ```
 
 `syncStatus` becomes `SYNCHRONIZED` when the node has caught up. That is a complete **watch-only** node.
@@ -94,7 +94,30 @@ By hand on any platform: stop the node, unpack the new bundle over the folder (k
 | `Closing … after a decode error: protocol version mismatch` | Your node or the peer runs an older release. | Upgrade. |
 | `Rejecting … chain-spec digest mismatch` in a peer's log | Different consensus rules or a different genesis — another chain. | Same as above: matching bundle. |
 | `syncStatus` stays `PROCESSING` | Still catching up, or no reachable seed peer. | Wait; check `JANZEER_ROOT_NODES` and outbound connectivity. |
+| `DATABASE DAMAGED: …` followed by `DATABASE RECOVERED: …` | The embedded database file was damaged (a power cut or a freeze during a write). The node moved it to `data/broken/` and restored the last snapshot, or started empty when there was none. | Nothing: the node catches up by itself. Delete `data/broken/` later. See "A damaged database" below. |
+| `DATABASE DAMAGED: this is the second damaged database within 24 hours` and exit code 78 | The database broke again right after an automatic repair: the storage or the power supply is at fault. | Check the SD card or disk and the power supply, delete `data/janzeer.recovery.log`, start again. |
 | Registered but not producing | Clock off by > 250 ms, P2P port closed, or the epoch boundary has not passed yet. | Fix NTP / firewall; wait for the next epoch. |
+
+### A damaged database
+
+This applies to the embedded database only (the default of a downloaded node); a node on PostgreSQL is not affected.
+
+A hard power cut or a freeze of the machine during a write can leave `data/janzeer.mv.db` unreadable. Such a file cannot be repaired in place, and the node does not try: a ledger with rows missing is not something to validate against. From this release on the node recovers by itself instead:
+
+1. **At start it checks the file.** When it is damaged, the node moves it (and `janzeer.trace.db`) to `data/broken/`, keeping one copy.
+2. **It restores the last snapshot.** While it is synchronized the node writes `data/janzeer.snapshot.zip` once a day, without pausing. After the restore it catches up the blocks since the snapshot from its peers.
+3. **Without a usable snapshot it starts empty** and syncs the whole chain again, which takes hours on a small board.
+
+The log shows `DATABASE DAMAGED: …` and then `DATABASE RECOVERED: …`, and `data/janzeer.recovery.log` gets one line. `data/config.json` (the validator key) is a separate file and is never touched, so the validator keeps its key, its coins and its seat. Delete `data/broken/` when you no longer need it.
+
+**A second damaged database within 24 hours is not repaired.** The node stops with exit code 78 and says so; the bundle's systemd unit does not restart it on that code. Two damaged files in a day mean the storage or the power supply is at fault, and resyncing in a loop would hide that. Check them, then delete `data/janzeer.recovery.log` and start the node.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `--node.db.snapshot-hours=<n>` | 24 | Hours between snapshots; `0` switches them off. A snapshot is skipped (one warning) when the free disk space is below twice the size of the ledger. |
+| `--node.db.auto-recover=false` or `NODE_DB_AUTO_RECOVER=false` | on | The node stops on a damaged file and tells you to move it away by hand. |
+
+Not every damage looks like this. Sometimes the database opens on a slightly older state, or as an empty one; then there is no message, and the node simply catches up or syncs again.
 
 ## 3. Configuration
 
@@ -112,7 +135,7 @@ Configuration comes from built-in defaults, command-line `--key=value` overrides
 | Property              | Default                 | Purpose |
 |-----------------------|-------------------------|---------|
 | `node.root-nodes`     | the network's seed peers (baked into the bundle launcher; `JANZEER_ROOT_NODES` overrides) | Seed/root peers dialed on startup for discovery. |
-| `node.peers-number`   | `3`                     | Target number of inbound peer connections. |
+| `node.peers-number`   | `6`                     | Target number of peer connections; the node accepts up to 2 × this + 1 (13). An active validator always gets a slot. |
 | `node.protocol-version` | `3.4.0`               | P2P wire protocol version; a peer on another version is disconnected (`protocol version mismatch` in the log). |
 | `node.ntp-servers`    | (configured list)       | NTP servers used for clock sync. |
 
@@ -250,7 +273,7 @@ Production is gated on the node's sync status. A node only produces and votes on
 Back up, in order of importance:
 
 1. **`data/config.json`** (`config.json` on the internal layout) — the signing key and the node's identity. Losing the key is recoverable (you can re-register, paying the deposit again), but a **leaked** key is dangerous; protect it like any private key.
-2. **The database** — H2 files under `data/` (or your PostgreSQL database). State can be rebuilt by re-syncing from peers, but a backup speeds recovery.
+2. **The database** — H2 files under `data/` (or your PostgreSQL database). State can be rebuilt by re-syncing from peers, but a backup speeds recovery. On the embedded database the node keeps its own daily snapshot (`data/janzeer.snapshot.zip`) and restores it by itself when the live file is damaged (§2, "A damaged database").
 
 Also keep your **wallet recovery phrase (seed)** backed up offline — it controls the wallet that receives your rewards and paid the deposit.
 
@@ -263,6 +286,41 @@ Also keep your **wallet recovery phrase (seed)** backed up offline — it contro
 4. Restart and confirm the node reaches SYNCHRONIZED and, for a validator, re-enters the active set (`/api/v1/validators/active`).
 
 Upgrade validators one at a time so the network keeps a live quorum — unless the release notes say the wire protocol version changed, in which case every node must move to the new release (old and new releases refuse each other's frames).
+
+### Mandatory upgrade: node 0.1.15 before block #357,023
+
+From block #357,023 (expected about 4 December 2026 UTC) validators follow a vote lock: a validator that has seen a
+block prepared stays with that block at that height. Every node must run 0.1.15 or later before that block. Until then
+0.1.15 works together with 0.1.14, so you can upgrade at any time. From that block on, a node on an older version is
+disconnected and its log says `protocol version mismatch`; upgrading brings it back.
+
+### Taking back the newest blocks
+
+A node keeps an undo journal for its newest 100 blocks. If your node holds a block the network did not finalize, you
+do not have to resync the whole chain: you can take the ledger back to an earlier height and let the node sync
+forward from there.
+
+You need this when the log says:
+
+```
+Tip #<height> <hash> is unknown to <n> of <m> validators for more than 5 minutes
+```
+
+1. Stop the node.
+2. Choose a height a few blocks BELOW the tip in that line (10 blocks below is a safe choice).
+3. Start the node once with the option `--janzeer.rollback-to-height=<height>`:
+   - bundle: `./start.sh --janzeer.rollback-to-height=<height>`
+   - service: add the option to the `ExecStart` line (a drop-in), then `systemctl start`.
+4. The node removes the blocks above that height, logs `ROLLBACK DONE`, and stops.
+5. Start it again. It syncs forward from the height. The option may stay in the start command: a target is
+   applied once, and the node ignores it on every later start.
+
+What it will not do:
+
+- It never runs by itself.
+- It refuses more than 100 blocks, and blocks that were committed before your node ran version `0.1.15` (there
+  is no journal for them). In both cases resync from scratch as before.
+- It does not touch `config.json`: your validator key stays.
 
 ## 6. How the node is distributed
 
@@ -297,4 +355,4 @@ One bundle = one network: the network id and the genesis hash are pinned in the 
 
 ---
 
-**Document status** — version 1.2 (public node bundle, genesis.json; mainnet is the only public network, no public faucet); reflects node version 0.1.11 / wire protocol 3.4.0. Exact byte-level facts (crypto, transaction/block layouts, consensus math) live in the Yellow Paper.
+**Document status** — version 1.2 (public node bundle, genesis.json; mainnet is the only public network, no public faucet); reflects node version 0.1.16 / wire protocol 3.5.0. Exact byte-level facts (crypto, transaction/block layouts, consensus math) live in the Yellow Paper.

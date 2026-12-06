@@ -205,7 +205,13 @@ Payload fields:
 | `epochDate` | current epoch start |
 | `validatorsCount` | validator count |
 | `maxSupply` | `100,000,000` |
-| `circulatingSupply` | `maxSupply − bankBalance` |
+| `circulatingSupply` | `maxSupply` minus the treasury (up to node 0.1.13); from 0.1.14 minus every protocol- or project-held account — the same figure as `/supply/circulating` |
+
+**Supply — `/api/v1/supply`** (from node 0.1.14). `GET /supply` → `{ total, circulating, nonCirculating: [{label, address, balance}] }`
+in the usual envelope; `GET /supply/total` and `GET /supply/circulating` answer with **one bare number as `text/plain`**, with no
+envelope (the form market-data sites poll). Circulating = total − the current balances of the treasury, the founder and ecosystem genesis accounts, the
+founding validators' wallets and the further project-held wallets the node lists for its chain (labels `treasury`, `founder`, `ecosystem`,
+`validator`, `project`). See the [Integration Guide](integration-guide.md) §7.
 
 ### 2.10 Node info — `/api/v1/info`
 

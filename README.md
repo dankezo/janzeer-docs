@@ -5,7 +5,7 @@
 The official documents of the **Janzeer** blockchain, in English and Arabic: a stake-free, permissionless Layer-1 with
 15-second blocks and finality in one block, a fixed supply of 100,000,000 JNZ, and non-custodial wallets.
 
-This edition describes node **0.1.11**.
+This edition describes node **0.1.16**.
 
 <div dir="rtl">
 
@@ -22,6 +22,7 @@ This edition describes node **0.1.11**.
 | **Janzeer Developer Guide**<br>دليل مطوّري Janzeer | [read](en/developer-guide.md) · [PDF](pdf/en/developer-guide.pdf) | [اقرأ](ar/developer-guide.md) · [PDF](pdf/ar/developer-guide.pdf) |
 | **Janzeer Economics**<br>اقتصاد جنزير | [read](en/economics.md) · [PDF](pdf/en/economics.pdf) | [اقرأ](ar/economics.md) · [PDF](pdf/ar/economics.pdf) |
 | **Janzeer Glossary**<br>مسرد مصطلحات Janzeer | [read](en/glossary.md) · [PDF](pdf/en/glossary.pdf) | [اقرأ](ar/glossary.md) · [PDF](pdf/ar/glossary.pdf) |
+| **Janzeer — Exchange and Custodian Integration Guide**<br>جنزير — دليل الربط لمنصات التداول وجهات الحفظ | [read](en/integration-guide.md) · [PDF](pdf/en/integration-guide.pdf) | [اقرأ](ar/integration-guide.md) · [PDF](pdf/ar/integration-guide.pdf) |
 | **Janzeer Node Operator Guide**<br>دليل مشغّل عقدة Janzeer | [read](en/operator-guide.md) · [PDF](pdf/en/operator-guide.pdf) | [اقرأ](ar/operator-guide.md) · [PDF](pdf/ar/operator-guide.pdf) |
 | **Janzeer Roadmap & Governance**<br>خارطة طريق جنزير والحوكمة | [read](en/roadmap.md) · [PDF](pdf/en/roadmap.pdf) | [اقرأ](ar/roadmap.md) · [PDF](pdf/ar/roadmap.pdf) |
 | **Janzeer Security & Threat Model**<br>نموذج الأمان والتهديدات في Janzeer | [read](en/security-model.md) · [PDF](pdf/en/security-model.pdf) | [اقرأ](ar/security-model.md) · [PDF](pdf/ar/security-model.pdf) |

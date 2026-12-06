@@ -85,7 +85,7 @@ parentheses for cross-reference with the Arabic edition. Exact byte-level defini
 
 **Consensus (الإجماع)** — The rules by which nodes agree on the ledger. Janzeer uses permissionless validator block production in a fixed rotation with two-phase (PREPARE→COMMIT) BFT finality.
 
-**Validator (المُصادِق)** — A registered node that produces and finalizes blocks. Nodes are admitted permissionlessly by submitting a PromoterTx with the non-refundable deposit — there are no votes and no approval. *Legacy name:* internally the code still calls a validator a "promoter" — the transaction TYPES (`PromoterTx`, `ExitPromoterTx`, `PromoterState`), the config keys (`promoters-count`, `fee-promoter-tx`, `amount-promoter-tx`), and the DB tables (`promoter_state`, `promoter_tx`, `exit_promoter_tx`, `genesis_promoter`) keep that original name, while the REST endpoints and JSON fields now use "validator"; a promoter is exactly a validator.
+**Validator (المدقّق)** — A registered node that produces and finalizes blocks. Nodes are admitted permissionlessly by submitting a PromoterTx with the non-refundable deposit — there are no votes and no approval. *Legacy name:* internally the code still calls a validator a "promoter" — the transaction TYPES (`PromoterTx`, `ExitPromoterTx`, `PromoterState`), the config keys (`promoters-count`, `fee-promoter-tx`, `amount-promoter-tx`), and the DB tables (`promoter_state`, `promoter_tx`, `exit_promoter_tx`, `genesis_promoter`) keep that original name, while the REST endpoints and JSON fields now use "validator"; a promoter is exactly a validator.
 
 **Registration order (ترتيب الترشُّح)** — The election ordering: eligible validators are ranked by `createDate` (registration time), longest-registered first. This replaces the removed rating/vote-weight ordering.
 
@@ -93,7 +93,7 @@ parentheses for cross-reference with the Arabic edition. Exact byte-level defini
 
 **Fair rotation (التناوب العادل)** — The mechanism by which the 5 rotating seats cycle round-robin through the standby candidate pool (up to 100) in registration order, giving overflow validators regular production turns.
 
-**Proven independent validator (المُصادِق المستقل المُثبَت)** — A non-anchor validator that has produced blocks in every one of the last 2 epochs (`validator-proven-epochs`). Proven independents (not raw registrations) are what allow anchors to phase out.
+**Proven independent validator (المدقّق المستقل المُثبَت)** — A non-anchor validator that has produced blocks in every one of the last 2 epochs (`validator-proven-epochs`). Proven independents (not raw registrations) are what allow anchors to phase out.
 
 **Anchor (المرساة)** — A founding validator defined in the epoch-1 genesis active set. Anchors start privileged (always-in, downtime-immune) but automatically phase out over time.
 

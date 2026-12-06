@@ -123,13 +123,13 @@
 |---|---|---|
 | المحافظ | `/api/v1/wallets` | §3 |
 | معاملات التحويل | `/api/v1/transactions/transfers` | §4 |
-| معاملات المُصادِق (التسجيل) | `/api/v1/transactions/validators` | §5 |
-| معاملات خروج المُصادِق | `/api/v1/transactions/exit-validators` | §6 |
+| معاملات المدقّق (التسجيل) | `/api/v1/transactions/validators` | §5 |
+| معاملات خروج المدقّق | `/api/v1/transactions/exit-validators` | §6 |
 | الرموز الأصيلة (المعاملات + الحالة) | `/api/v1/transactions/tokens`، `/api/v1/tokens` | §7 |
 | معاملات المكافأة (للقراءة فقط) | `/api/v1/transactions/rewards` | §8 |
 | الكتل الرئيسية | `/api/v1/blocks/main` | §9 |
 | الكتل التكوينية | `/api/v1/blocks/genesis` | §9 |
-| المُصادِقون (الحالة) | `/api/v1/validators` | §10 |
+| المدقّقون (الحالة) | `/api/v1/validators` | §10 |
 | المستكشف | `/api/v1/explorer` | §11 |
 | معلومات العقدة | `/api/v1/info` | §11 |
 | أجسام طلبات المعاملات | (POST) | §12 |
@@ -208,15 +208,15 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 
 ---
 
-## 5. معاملات المُصادِق (التسجيل) — `/api/v1/transactions/validators`
+## 5. معاملات المدقّق (التسجيل) — `/api/v1/transactions/validators`
 
-تسجيل العقدة كمُصادِق. العضوية مفتوحة — شغّل عقدةً وأرسِل `PromoterTx` تحمل وديعة التسجيل غير القابلة للاسترداد؛ لا يوجد تصويت ولا موافقة ولا قفل للأموال. ملاحظة: تحتفظ أسماء أنواع (TYPE) المعاملات/الحالة الداخلية، ومفاتيح الإعداد `*-promoter-tx`/`promoters-count`، وجداول قاعدة البيانات بالاسم القديم **promoter** — أما نقاط النهاية وحقول JSON فهي validator (مُصادِق).
+تسجيل العقدة كمدقّق. العضوية مفتوحة — شغّل عقدةً وأرسِل `PromoterTx` تحمل وديعة التسجيل غير القابلة للاسترداد؛ لا يوجد تصويت ولا موافقة ولا قفل للأموال. ملاحظة: تحتفظ أسماء أنواع (TYPE) المعاملات/الحالة الداخلية، ومفاتيح الإعداد `*-promoter-tx`/`promoters-count`، وجداول قاعدة البيانات بالاسم القديم **promoter** — أما نقاط النهاية وحقول JSON فهي validator (مدقّق).
 
 | المنهج | المسار | الاستعلام / الجسم | يُعيد |
 |---|---|---|---|
-| GET | `/api/v1/transactions/validators` | ترقيم الصفحات | معاملات تسجيل مُصادِقين مُرقَّمة صفحات |
-| GET | `/api/v1/transactions/validators/{hash}` | path `hash` | معاملة مُصادِق واحدة |
-| POST | `/api/v1/transactions/validators` | جسم معاملة المُصادِق (§12) | يُسجّل ← `201 Created` |
+| GET | `/api/v1/transactions/validators` | ترقيم الصفحات | معاملات تسجيل مدقّقين مُرقَّمة صفحات |
+| GET | `/api/v1/transactions/validators/{hash}` | path `hash` | معاملة مدقّق واحدة |
+| POST | `/api/v1/transactions/validators` | جسم معاملة المدقّق (§12) | يُسجّل ← `201 Created` |
 
 حقول الجسم الخاصة بـ POST:
 
@@ -229,21 +229,21 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 
 ---
 
-## 6. معاملات خروج المُصادِق — `/api/v1/transactions/exit-validators`
+## 6. معاملات خروج المدقّق — `/api/v1/transactions/exit-validators`
 
-اعتزال مُصادِق بصورة سلسة. تزيل `ExitPromoterTx` المُصادِقَ من المجموعة النشطة ومن جدول الفترات (slots) عند حدود الحقبة (epoch) التالية. تبقى وديعة التسجيل الأصلية غير قابلة للاسترداد.
+اعتزال مدقّق بصورة سلسة. تزيل `ExitPromoterTx` المدقّقَ من المجموعة النشطة ومن جدول الفترات (slots) عند حدود الحقبة (epoch) التالية. تبقى وديعة التسجيل الأصلية غير قابلة للاسترداد.
 
 | المنهج | المسار | الاستعلام / الجسم | يُعيد |
 |---|---|---|---|
-| GET | `/api/v1/transactions/exit-validators` | ترقيم الصفحات | معاملات خروج مُصادِقين مُرقَّمة صفحات |
-| GET | `/api/v1/transactions/exit-validators/{hash}` | path `hash` | معاملة خروج مُصادِق واحدة |
-| POST | `/api/v1/transactions/exit-validators` | جسم معاملة خروج المُصادِق (§12) | يعتزل ← `201 Created` |
+| GET | `/api/v1/transactions/exit-validators` | ترقيم الصفحات | معاملات خروج مدقّقين مُرقَّمة صفحات |
+| GET | `/api/v1/transactions/exit-validators/{hash}` | path `hash` | معاملة خروج مدقّق واحدة |
+| POST | `/api/v1/transactions/exit-validators` | جسم معاملة خروج المدقّق (§12) | يعتزل ← `201 Created` |
 
 حقول الجسم الخاصة بـ POST:
 
 | الحقل | النوع | ملاحظات |
 |---|---|---|
-| `validatorKey` | `String` | مفتاح المُصادِق الجاري اعتزاله |
+| `validatorKey` | `String` | مفتاح المدقّق الجاري اعتزاله |
 
 لا يوجد `amount` (الوديعة غير قابلة للاسترداد). الرسوم: ≥ `0.01` (`MINIMUM_FEE`).
 
@@ -253,7 +253,7 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 
 الرموز الأصيلة (JZT-1) هي رموز قابلة للاستبدال يعرّفها المستخدم اختيارياً وتعيش جنباً إلى جنب مع العملة الأصيلة على السلسلة نفسها، على **دفتر منفصل** — فمعروض الرمز ليس جزءاً من المعروض الثابت للعملة البالغ `100,000,000` ولا يمسّ الإصدار أو الخزينة أو مكافآت الكتل أبداً. ومع ذلك تدفع كل عملية على رمز رسومها **بالعملة الأصيلة**. نوع معاملة واحد، `TokenTx`، يحمل بايت `op` يختار العملية؛ وتوفّر مجموعة مرافقة من نقاط نهاية القراءة (§7.2) تعريفات الرموز ومعروضها وأرصدتها.
 
-**الصلاحية:** فقط **مُصادِق مُسجَّل** (مُصادِق، نشط أو احتياطي) يمكنه `CREATE` رمزاً؛ وفقط **مُصدِر** الرمز (مُنشِئه) يمكنه `MINT` أو `BURN` أو `SETCAP`؛ و**أي شخص** يملك رصيداً يمكنه `TRANSFER`. إن **`tokenId` للرمز الجديد هو تجزئة معاملة CREATE** (فريد عالمياً؛ لا يوجد سجلّ للرموز، لذا الرموز (symbols) ليست فريدة).
+**الصلاحية:** فقط **مدقّق مُسجَّل** (مدقّق، نشط أو احتياطي) يمكنه `CREATE` رمزاً؛ وفقط **مُصدِر** الرمز (مُنشِئه) يمكنه `MINT` أو `BURN` أو `SETCAP`؛ و**أي شخص** يملك رصيداً يمكنه `TRANSFER`. إن **`tokenId` للرمز الجديد هو تجزئة معاملة CREATE** (فريد عالمياً؛ لا يوجد سجلّ للرموز، لذا الرموز (symbols) ليست فريدة).
 
 ### 7.1 معاملات الرموز — `/api/v1/transactions/tokens`
 
@@ -323,7 +323,7 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 
 ## 8. معاملات المكافأة — `/api/v1/transactions/rewards` (للقراءة فقط)
 
-مكافآت كتل مُولَّدة من النظام (البنك ← المُصادِق المنتج، 100% إلى محفظة المنتج). هذه **غير** قابلة للإرسال من المستخدم؛ ولا يوجد `POST`.
+مكافآت كتل مُولَّدة من النظام (البنك ← المدقّق المنتج، 100% إلى محفظة المنتج). هذه **غير** قابلة للإرسال من المستخدم؛ ولا يوجد `POST`.
 
 | المنهج | المسار | الاستعلام / الجسم | يُعيد |
 |---|---|---|---|
@@ -336,7 +336,7 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 
 ## 9. الكتل — `/api/v1/blocks/main` و `/api/v1/blocks/genesis`
 
-يتشارك موردا الكتل شكلاً متطابقاً. `main` هي كتل معاملات المستخدمين؛ و`genesis` هي كتل حدود الحقبة (epoch) التي تُجمّد مجموعة المُصادِقين النشطة.
+يتشارك موردا الكتل شكلاً متطابقاً. `main` هي كتل معاملات المستخدمين؛ و`genesis` هي كتل حدود الحقبة (epoch) التي تُجمّد مجموعة المدقّقين النشطة.
 
 ### 9.1 الكتل الرئيسية — `/api/v1/blocks/main`
 
@@ -356,21 +356,21 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 | GET | `/api/v1/blocks/genesis/{hash}/next` | path `hash` | الكتلة التكوينية التالية |
 | GET | `/api/v1/blocks/genesis` | ترقيم الصفحات | كتل تكوينية مُرقَّمة صفحات |
 
-تشمل حقول الكتلة المشتركة `timestamp` و`height` و`previousHash` و`hash` و`signature` و`publicKey`، بالإضافة إلى حمولة خاصة بكل نوع (تحمل الكتل الرئيسية جذور Merkle للمعاملات/الحالة/الإيصالات و`epochIndex`؛ وتحمل الكتل التكوينية `epochIndex` و`activeAnchorCount` ومفاتيح المُصادِقين النشطين المجمّدة). راجع الورقة الصفراء للاطّلاع على المخططات الدقيقة.
+تشمل حقول الكتلة المشتركة `timestamp` و`height` و`previousHash` و`hash` و`signature` و`publicKey`، بالإضافة إلى حمولة خاصة بكل نوع (تحمل الكتل الرئيسية جذور Merkle للمعاملات/الحالة/الإيصالات و`epochIndex`؛ وتحمل الكتل التكوينية `epochIndex` و`activeAnchorCount` ومفاتيح المدقّقين النشطين المجمّدة). راجع الورقة الصفراء للاطّلاع على المخططات الدقيقة.
 
 ---
 
-## 10. المُصادِقون (الحالة) — `/api/v1/validators`
+## 10. المدقّقون (الحالة) — `/api/v1/validators`
 
-قراءة مجموعة المُصادِقين وحالة الانتخاب. (لا يُخلَط بينها وبين مورد *معاملة تسجيل المُصادِق* في §5.)
+قراءة مجموعة المدقّقين وحالة الانتخاب. (لا يُخلَط بينها وبين مورد *معاملة تسجيل المدقّق* في §5.)
 
 | المنهج | المسار | المُعامِلات | يُعيد |
 |---|---|---|---|
-| GET | `/api/v1/validators` | ترقيم الصفحات (حسب ترتيب التسجيل) | كل المُصادِقين، مرتّبين حسب التسجيل (`createDate`، ثم المعرّف) |
+| GET | `/api/v1/validators` | ترقيم الصفحات (حسب ترتيب التسجيل) | كل المدقّقين، مرتّبين حسب التسجيل (`createDate`، ثم المعرّف) |
 | GET | `/api/v1/validators/active` | ترقيم الصفحات | المجموعة النشطة الحالية |
-| GET | `/api/v1/validators/view` | ترقيم الصفحات | سجلات عرض المُصادِقين |
+| GET | `/api/v1/validators/view` | ترقيم الصفحات | سجلات عرض المدقّقين |
 
-يجري الاختيار حسب **ترتيب التسجيل**، لا حسب الأصوات أو التقييم — يُرتَّب المُصادِقون حسب `createDate` (الأقدم تسجيلاً أولاً). المجموعة النشطة هي المُصادِقون المرتكزون (anchor) الذين ما زالوا يتمتّعون بالامتياز بالإضافة إلى المُصادِقين المنتخبين الأقدم تسجيلاً، حتى اكتمال `promoters-count = 21`، ناقص العقد غير المتصلة/المحظورة/المُغادِرة.
+يجري الاختيار حسب **ترتيب التسجيل**، لا حسب الأصوات أو التقييم — يُرتَّب المدقّقون حسب `createDate` (الأقدم تسجيلاً أولاً). المجموعة النشطة هي المدقّقون المرتكزون (anchor) الذين ما زالوا يتمتّعون بالامتياز بالإضافة إلى المدقّقين المنتخبين الأقدم تسجيلاً، حتى اكتمال `promoters-count = 21`، ناقص العقد غير المتصلة/المحظورة/المُغادِرة.
 
 ---
 
@@ -393,7 +393,7 @@ curl http://localhost:7019/api/v1/wallets/0x06e1c0fa9955a700876f8cb0acc7f13fba9f
 | `transactionsPerSecond` | `Number` | الإنتاجية (TPS) |
 | `epochNumber` | `Long` | فهرس الحقبة (epoch) الحالية |
 | `epochDate` | `Long` | وقت بدء الحقبة الحالية |
-| `validatorsCount` | `Int` | عدد المُصادِقين |
+| `validatorsCount` | `Int` | عدد المدقّقين |
 | `maxSupply` | `BigDecimal` | المعروض الأقصى الثابت (`100,000,000`) |
 | `circulatingSupply` | `BigDecimal` | `maxSupply − bankBalance` |
 
@@ -435,7 +435,7 @@ curl http://localhost:7019/api/v1/explorer/info
 
 | الحقل | النوع | المعنى |
 |---|---|---|
-| `nodeKey` | `String` | المفتاح العام لهذه العقدة (هويتها في P2P / مُعرّفها UID؛ **مفتاح المُصادِق** الذي تُسجِّله) |
+| `nodeKey` | `String` | المفتاح العام لهذه العقدة (هويتها في P2P / مُعرّفها UID؛ **مفتاح المدقّق** الذي تُسجِّله) |
 | `host` | `String` | المضيف الخارجي المُعلَن |
 | `port` | `Int` | منفذ P2P الخارجي المُعلَن |
 | `networkId` | `String` | `consensus.network-id` — `janzeer` على الشبكة الرئيسية (تستخدم شبكة الاختبار الخاصة `janzeer-testnet`)؛ وقِّع كل معاملة به |
@@ -560,12 +560,12 @@ curl -X POST http://localhost:7019/api/v1/transactions/transfers \
 | GET | `/api/v1/transactions/transfers` | قائمة التحويلات |
 | GET | `/api/v1/transactions/transfers/{hash}` | تحويل واحد |
 | POST | `/api/v1/transactions/transfers` | إرسال تحويل |
-| GET | `/api/v1/transactions/validators` | قائمة معاملات المُصادِقين |
-| GET | `/api/v1/transactions/validators/{hash}` | معاملة مُصادِق واحدة |
-| POST | `/api/v1/transactions/validators` | تسجيل مُصادِق |
-| GET | `/api/v1/transactions/exit-validators` | قائمة معاملات خروج المُصادِقين |
-| GET | `/api/v1/transactions/exit-validators/{hash}` | معاملة خروج مُصادِق واحدة |
-| POST | `/api/v1/transactions/exit-validators` | اعتزال مُصادِق |
+| GET | `/api/v1/transactions/validators` | قائمة معاملات المدقّقين |
+| GET | `/api/v1/transactions/validators/{hash}` | معاملة مدقّق واحدة |
+| POST | `/api/v1/transactions/validators` | تسجيل مدقّق |
+| GET | `/api/v1/transactions/exit-validators` | قائمة معاملات خروج المدقّقين |
+| GET | `/api/v1/transactions/exit-validators/{hash}` | معاملة خروج مدقّق واحدة |
+| POST | `/api/v1/transactions/exit-validators` | اعتزال مدقّق |
 | GET | `/api/v1/transactions/tokens` | قائمة معاملات الرموز |
 | GET | `/api/v1/transactions/tokens/{hash}` | معاملة رمز واحدة |
 | POST | `/api/v1/transactions/tokens` | إرسال عملية رمز |
@@ -583,9 +583,9 @@ curl -X POST http://localhost:7019/api/v1/transactions/transfers \
 | GET | `/api/v1/blocks/genesis/{hash}` | كتلة تكوينية واحدة |
 | GET | `/api/v1/blocks/genesis/{hash}/previous` | الكتلة التكوينية السابقة |
 | GET | `/api/v1/blocks/genesis/{hash}/next` | الكتلة التكوينية التالية |
-| GET | `/api/v1/validators` | المُصادِقون حسب ترتيب التسجيل |
+| GET | `/api/v1/validators` | المدقّقون حسب ترتيب التسجيل |
 | GET | `/api/v1/validators/active` | المجموعة النشطة |
-| GET | `/api/v1/validators/view` | سجلات عرض المُصادِقين |
+| GET | `/api/v1/validators/view` | سجلات عرض المدقّقين |
 | GET | `/api/v1/explorer/info` | ملخّص الشبكة |
 | GET | `/api/v1/info` | هوية العقدة |
 | GET | `/api/v1/info/version` | إصدارات العقدة والواجهة البرمجية وبروتوكول الشبكة |

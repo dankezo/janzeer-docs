@@ -65,7 +65,7 @@ Slots are deterministic round-robin over the epoch's frozen active list: active 
 - **Rule-set integrity (chain-spec pinning).** The consensus-critical parameter set (everything under `consensus.*`) is the canonical rule-set fixed at genesis. Each node computes a **chain-spec digest** (double-SHA256 over those params) and exchanges it in the Greeting; a peer whose digest differs is rejected before the challenge. A node that edits any consensus parameter forks itself off the network instead of silently diverging. Operational settings (ports, DB, peers, NTP) stay per-node.
 - **Protocol-version gating.** Transport is Netty NIO TCP with a custom binary frame (`protocol-version string ‖ timestamp(long) ‖ 1-byte MessageType ‖ body`). The P2P protocol version is `2.0.0`; a version mismatch drops the frame, preventing cross-version confusion.
 - **Message expiry.** Non-block messages older than `expiry = 10000 ms` are dropped, limiting replay/delay of stale gossip.
-- **Peer limits.** Target inbound `peers-number = 3`, accept cap `allowedConnections = 7`, heartbeat 10000 ms — bounding resource exhaustion and connection-flood pressure.
+- **Peer limits.** Target `peers-number = 6`, accept cap `allowedConnections = 2 × peers-number + 1 = 13` (the project's VPS nodes run 8 → 17), heartbeat 10000 ms — bounding resource exhaustion and connection-flood pressure. When the node is full, an **active validator** still gets a slot: a follower (non-validator) peer is dropped to make room, so downloaded nodes can never lock the producers out.
 - **Sync gating.** Block production is gated on `SYNCHRONIZED` status; a node that is behind or clock-skewed does not produce.
 
 ## 6. Economic security
